@@ -1,0 +1,30 @@
+{
+  "actions" : {
+    "build" : {
+      "postActions" : [
+        {
+          "script" : "cargo build",
+          "type" : "runScript"
+        }
+      ]
+    },
+    "clean" : {
+      "postActions" : [
+        {
+          "script" : "cargo clean",
+          "type" : "runScript"
+        }
+      ]
+    }
+  },
+  "buildBeforeRunning" : true,
+  "extension" : {
+    "identifier" : "panic.LLDB",
+    "name" : "LLDB"
+  },
+  "extensionTemplate" : "lldbDebug",
+  "extensionValues" : {
+    "cwd" : ".",
+    "launchPath" : "target/debug/app"
+  }
+}
